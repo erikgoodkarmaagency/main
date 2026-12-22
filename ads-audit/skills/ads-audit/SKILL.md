@@ -35,6 +35,7 @@ Open these before you build:
 11. **Thresholds.** Don't call an ad, ad set or keyword a winner or loser on less than about €300 spend, or a ROAS on fewer than about 10 purchases. Say how many it rests on when it is few (Bibi's 1.50 ROAS was one order).
 12. **Every claim has its number.** "Most ad sets", "heavy reliance on branded", "static outperforms" are not findings until they say how many, how much, or what share.
 13. **Every fix sits on a finding, ranked by money at stake.**
+14. **Compare with the account, not the industry.** The reference files give rough cut-offs (frequency, hook and hold rate, funnel steps) to help you spot problems. On a slide, compare with the account's own history, other campaigns, or the store's break-even. Never quote an industry benchmark or a figure about Meta's algorithm unless the person gives you a source for it.
 
 ---
 
@@ -73,6 +74,8 @@ Pull the store first, then each platform:
 | Blended attribution, where connected | `get_triple_whale_attribution` with `yoySince`/`yoyUntil` |
 | Each platform | the tables in `references/meta.md`, `google.md`, `tiktok.md` |
 
+**Not connected yet, but the prospect sent an Ads Manager export?** Use it for Meta, name it as the source with its date range and currency, and run `scripts/meta_export.py <file> ad_set` (with `python3 -I`). It works out every ratio from sums, flags tracking problems, and counts ads per ad set. Exports can't show what was switched off or when, so say those checks weren't done.
+
 Results are long. Save every pull to a file in the scratchpad and work through them with a short script, never by eye. Keep the script's tables: the slides are built from them. If a call fails, try once more, then use the fallback in the platform file and say which you used.
 
 ## Step 4: Run the checks
@@ -98,7 +101,8 @@ Load `gk-copy` (`brand_voice.md` and `formats.md`) before writing.
 - **Proof under the box:** a table, chart or stat cards, plus two or three bullets with exact numbers.
 - **Credit what works.** Each platform section names one or two things going well, with their numbers, before the problems.
 - **Caveats go in the speaker notes:** source, attribution, exact dates, what wasn't verified, why a comparison may be off.
-- **The closing slide ranks the fixes,** most impact first, numbered, each tied to a finding and its platform.
+- **The closing slide ranks the fixes,** most impact first, numbered, each tied to a finding and its platform, with when: this week (tracking, money being wasted now), the next two weeks (creative and budget), or the first month (structure and new tests).
+- **For the three biggest fixes, add a test in the speaker notes:** what we expect and why, the one thing we change, how we'll know it worked, and which existing ad or campaign it starts from.
 
 Then load `bans.md` and check every line. No em dashes, no semicolons, no "→" in text, no hype. Then run the pre-publish checks in `references/patterns.md`.
 
@@ -158,4 +162,4 @@ Add what goes wrong on real runs here, so the next run avoids it.
 
 - **The Lola Club, Dec 2026, first run (Meta only, two slides, last 90 days):** the lead wasn't in the GK App and had to be added. The `ads` resource returned a Meta error twice. The Productive notes couldn't be read. The 90-day window missed the story: catalogue ads were off since 31 August, not absent, ad sets named "ADVplus" had Advantage+ audience off, and spend had nearly tripled against 2025 while each euro earned less.
 - **The Lola Club, Amely's audit (13 slides, year to date against 2025):** the reference for the Meta checks. See `references/meta.md`.
-- **Dec 2026, review of all past audits:** see `references/patterns.md`. The Google checks come mostly from Hidden Hills, Filling Pieces, Palais, Grandorf and No Label. No past deck audited a live TikTok account, so `references/tiktok.md` is built from the GK App's TikTok data and the TikTok Shop playbook, and the first real TikTok run should add notes here.
+- **Dec 2026, review of all past audits:** see `references/patterns.md`. The Meta video, funnel, frequency, concept and data-flag checks, and the export script, come from the `meta-ads-auditor` plugin, adapted for client decks: its industry benchmarks and Meta algorithm figures had no source, so they are guides here, never slide content. The Google checks come mostly from Hidden Hills, Filling Pieces, Palais, Grandorf and No Label. No past deck audited a live TikTok account, so `references/tiktok.md` is built from the GK App's TikTok data and the TikTok Shop playbook, and the first real TikTok run should add notes here.
