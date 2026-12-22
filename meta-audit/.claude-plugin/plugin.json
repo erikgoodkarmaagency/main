@@ -1,0 +1,5 @@
+{
+  "name": "meta-audit",
+  "version": "0.1.0",
+  "description": "The Meta and creative audit for a prospect. Pulls the lead's Meta ad account through the GK App and builds two audit slides (Meta audit, creative audit) on the GoodKarma Design System. Runs on its own, or from gk-proposal-deck when acquisition is pitched."
+}
